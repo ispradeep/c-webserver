@@ -9,6 +9,7 @@ BUILD_DIR = web-server
 SINGLE_SRC = $(SRC_DIR)/singlethreaded.c
 MULTI_SRC  = $(SRC_DIR)/multithreaded.c
 THREADPOOL_SRC = $(SRC_DIR)/thread-pool.c
+OWN_TP_SRC = $(SRC_DIR)/own-thread-pool.c
 
 PARSER_SRC = request-parser.c
 THREADPOOL_LIB_SRC = C-Thread-Pool/thpool.c
@@ -17,6 +18,7 @@ THREADPOOL_LIB_SRC = C-Thread-Pool/thpool.c
 SINGLE = $(BUILD_DIR)/single
 MULTI  = $(BUILD_DIR)/multi
 TP     = $(BUILD_DIR)/threadpool-server
+OWN = $(BUILD_DIR)/own-thp
 
 all: $(SINGLE) $(MULTI) $(TP)
 
@@ -29,6 +31,9 @@ $(MULTI): $(MULTI_SRC) $(PARSER_SRC)
 $(TP): $(THREADPOOL_SRC) $(PARSER_SRC) $(THREADPOOL_LIB_SRC)
 	$(CC) $(CFLAGS) $(THREADPOOL_SRC) $(PARSER_SRC) $(THREADPOOL_LIB_SRC) -o $(TP) $(THREAD_LIB)
 
+$(OWN): $(OWN_TP_SRC) $(PARSER_SRC)
+	$(CC) $(CFLAGS) $(OWN_TP_SRC) $(PARSER_SRC) -o $(OWN) $(THREAD_LIB)
+
 run-single: $(SINGLE)
 	./$(SINGLE)
 
@@ -38,6 +43,9 @@ run-multi: $(MULTI)
 run-tp: $(TP)
 	./$(TP)
 
+run-own: $(OWN)
+	./$(OWN)
+	
 clean:
 	rm -f $(SINGLE) $(MULTI) $(TP)
 

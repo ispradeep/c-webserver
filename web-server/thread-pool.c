@@ -18,8 +18,8 @@ void handle_client(void *arg) {
   int client_fd = (int)(uintptr_t)arg;
   HttpRequest req = request_parser(client_fd);
 
-//   printf("Method: %s\n", req.method);
-//   printf("Path: %s\n", req.path);
+  //   printf("Method: %s\n", req.method);
+  //   printf("Path: %s\n", req.path);
 
   if (strcmp(req.path, "/") == 0) {
     const char *body = "Hello from C web server!";
